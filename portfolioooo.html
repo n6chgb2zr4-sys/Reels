@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Marketing Médico</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Outfit:wght@300;400;500;600&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #060810;
+  --s1: #0d1017;
+  --s2: #131720;
+  --border: rgba(255,255,255,0.07);
+  --blue: #1a6eff;
+  --teal: #00d4c8;
+  --w: #eef1f8;
+  --m: rgba(238,241,248,0.5);
+  --d: rgba(238,241,248,0.28);
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'Outfit', system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--w);
+  font-family: var(--sans);
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 20px 48px;
+  display: flex; justify-content: space-between; align-items: center;
+  background: rgba(6,8,16,0.96);
+  border-bottom: 1px solid var(--border);
+}
+.brand { display: flex; flex-direction: column; }
+.brand-name { font-family: var(--serif); font-size: 1.1rem; color: var(--w); }
+.brand-sub { font-size: 0.58rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--teal); }
+.btn-nav {
+  padding: 10px 22px; border-radius: 4px;
+  background: var(--blue); color: #fff;
+  font-family: var(--sans); font-size: 0.7rem; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  padding: 130px 48px 80px;
+  position: relative;
+  display: flex; align-items: center;
+}
+.hero-glow {
+  position: absolute; top: 0; right: 0;
+  width: 60%; height: 100%;
+  background: radial-gradient(ellipse at 80% 40%, rgba(26,110,255,0.1) 0%, transparent 60%);
+  pointer-events: none;
+}
+.hero-content { position: relative; max-width: 660px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 16px; margin-bottom: 32px;
+  border: 1px solid rgba(0,212,200,0.35);
+  background: rgba(0,212,200,0.05);
+}
+.dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--teal); box-shadow: 0 0 6px var(--teal);
+}
+.badge-text { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); }
+
+h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.6rem, 6vw, 5.2rem);
+  font-weight: 700; line-height: 1.05;
+}
+h1 em {
+  font-style: italic;
+  background: linear-gradient(90deg, var(--blue), var(--teal));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.hero-sub {
+  margin-top: 24px; max-width: 500px;
+  color: var(--m); font-size: 1rem; line-height: 1.85;
+}
+.hero-sub strong { color: var(--w); font-weight: 500; }
+
+.stats {
+  margin-top: 36px;
+  display: flex; gap: 28px; align-items: center; flex-wrap: wrap;
+}
+.stat-num {
+  font-family: var(--sans); font-size: 1.9rem; font-weight: 600;
+  font-variant-numeric: tabular-nums lining-nums;
+  background: linear-gradient(90deg, var(--blue), var(--teal));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  display: block;
+}
+.stat-label { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--d); }
+.stat-div { width: 1px; height: 40px; background: var(--border); }
+.stats-bar { margin-top: 36px; display: flex; gap: 40px; align-items: center; flex-wrap: wrap; }
+.stat-item { display: flex; flex-direction: column; }
+.stat-big { font-family: var(--sans); font-size: 2.2rem; font-weight: 600; font-variant-numeric: tabular-nums lining-nums; background: linear-gradient(90deg, var(--blue), var(--teal)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1; }
+.stat-lbl { font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--d); margin-top: 6px; }
+
+.hero-btns { margin-top: 44px; display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+.btn-cta {
+  padding: 14px 36px; border-radius: 4px;
+  background: var(--blue); color: #fff;
+  font-family: var(--sans); font-size: 0.78rem; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  box-shadow: 0 6px 24px rgba(26,110,255,0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: inline-block;
+}
+.btn-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(26,110,255,0.45); }
+.btn-link {
+  font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--m); transition: color 0.2s;
+}
+.btn-link:hover { color: var(--teal); }
+
+/* ── SECTIONS ── */
+section { padding: 90px 48px; border-top: 1px solid var(--border); }
+.sec-label { font-size: 0.62rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--teal); margin-bottom: 16px; }
+h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 4vw, 3.4rem);
+  font-weight: 700; line-height: 1.1;
+}
+h2 em { font-style: italic; color: var(--blue); }
+
+/* ── PROBLEM ── */
+.problem-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; align-items: start; margin-top: 0; }
+.problem-text { margin-top: 24px; color: var(--m); font-size: 0.97rem; line-height: 1.9; }
+.problem-text strong { color: var(--w); font-weight: 500; }
+.cards { display: flex; flex-direction: column; gap: 3px; }
+.card {
+  padding: 24px 28px; background: var(--s1);
+  border: 1px solid var(--border); border-left: 2px solid var(--blue);
+  transition: border-color 0.2s, background 0.2s;
+}
+.card:hover { border-left-color: var(--teal); background: var(--s2); }
+.card-icon { font-size: 1.3rem; margin-bottom: 10px; }
+.card h3 { font-family: var(--serif); font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
+.card p { font-size: 0.84rem; color: var(--m); line-height: 1.65; }
+
+/* ── RESULTS BAR ── */
+.results-bar {
+  padding: 52px 48px;
+  background: linear-gradient(135deg, rgba(26,110,255,0.07), rgba(0,212,200,0.04));
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  display: flex; justify-content: center; gap: 80px; flex-wrap: wrap;
+}
+.result { text-align: center; }
+.result-num {
+  font-family: var(--sans); font-size: 3rem; font-weight: 600; line-height: 1;
+  font-variant-numeric: tabular-nums lining-nums;
+  background: linear-gradient(90deg, var(--blue), var(--teal));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.result-label { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--m); margin-top: 6px; }
+
+/* ── METHOD ── */
+.method-header { text-align: center; max-width: 560px; margin: 0 auto 56px; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+.step {
+  padding: 36px 28px; background: var(--s1);
+  border: 1px solid var(--border); position: relative; overflow: hidden;
+  transition: transform 0.25s;
+}
+.step:hover { transform: translateY(-4px); }
+.step::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--blue), var(--teal));
+}
+.step-n {
+  font-family: var(--serif); font-size: 3.5rem; font-weight: 700; line-height: 1;
+  color: rgba(26,110,255,0.12); position: absolute; top: 20px; right: 20px;
+}
+.step-icon { font-size: 1.8rem; margin-bottom: 16px; }
+.step h3 { font-family: var(--serif); font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; }
+.step p { font-size: 0.84rem; color: var(--m); line-height: 1.7; }
+
+/* ── VIDEOS ── */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-top: 52px;
+}
+.vcard {
+  position: relative;
+  aspect-ratio: 9/16;
+  border-radius: 6px; overflow: hidden;
+  background: var(--s2); border: 1px solid var(--border);
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.vcard:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(26,110,255,0.22); }
+.vcard img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: brightness(0.65);
+  transition: filter 0.3s, transform 0.4s;
+}
+.vcard:hover img { filter: brightness(0.85); transform: scale(1.04); }
+.vcard-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(6,8,16,0.92) 0%, transparent 55%);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 16px 14px;
+}
+.vcard-play {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%) scale(0.8);
+  width: 48px; height: 48px; border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,0.6);
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity 0.3s, transform 0.3s;
+}
+.vcard-play svg { fill: white; margin-left: 3px; }
+.vcard:hover .vcard-play { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+.vcard-tag { font-size: 0.55rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal); margin-bottom: 4px; }
+.vcard-title { font-family: var(--serif); font-size: 0.9rem; font-weight: 700; line-height: 1.25; }
+
+/* ── MODAL ── */
+.modal {
+  position: fixed; inset: 0; z-index: 500;
+  background: rgba(4,6,12,0.93);
+  display: none; align-items: center; justify-content: center;
+}
+.modal.open { display: flex; }
+.modal-box { position: relative; width: min(380px, 90vw); }
+.modal-box iframe {
+  width: 100%; aspect-ratio: 9/16;
+  border: 1px solid var(--border); border-radius: 6px; display: block;
+}
+.modal-close {
+  position: absolute; top: -40px; right: 0;
+  background: none; border: none; cursor: pointer;
+  color: var(--m); font-size: 0.68rem; letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.modal-close:hover { color: var(--teal); }
+
+/* ── PROGRAMA ── */
+.programa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.programa-desc { margin-top: 20px; color: var(--m); font-size: 0.97rem; line-height: 1.9; }
+.programa-desc strong { color: var(--w); font-weight: 500; }
+.programa-btn { margin-top: 36px; }
+.modulos { display: flex; flex-direction: column; gap: 3px; }
+.modulo {
+  padding: 18px 22px; background: var(--s1);
+  border: 1px solid var(--border);
+  display: flex; gap: 18px; align-items: flex-start;
+  transition: background 0.2s;
+}
+.modulo:hover { background: var(--s2); }
+.modulo-n { font-family: var(--serif); font-size: 1.2rem; font-weight: 700; color: var(--blue); min-width: 24px; }
+.modulo h4 { font-size: 0.87rem; font-weight: 600; margin-bottom: 3px; }
+.modulo p { font-size: 0.75rem; color: var(--m); line-height: 1.55; }
+
+/* ── CONTACT ── */
+.contact-sec {
+  text-align: center; position: relative; overflow: hidden;
+}
+.contact-glow {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 500px; height: 500px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(26,110,255,0.07) 0%, transparent 60%);
+  pointer-events: none;
+}
+.contact-inner { position: relative; }
+.contact-sec h2 { max-width: 640px; margin: 16px auto 20px; font-size: clamp(2rem, 4vw, 4rem); }
+.contact-sub { color: var(--m); max-width: 420px; margin: 0 auto 40px; font-size: 0.95rem; line-height: 1.8; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 32px 48px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 16px;
+}
+.footer-brand { font-family: var(--serif); font-size: 0.95rem; font-weight: 700; }
+.footer-brand span { color: var(--teal); }
+.footer-copy { font-size: 0.65rem; letter-spacing: 0.1em; color: var(--d); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  nav { padding: 18px 20px; }
+  .hero { padding: 100px 20px 60px; }
+  section { padding: 64px 20px; }
+  .results-bar { padding: 40px 20px; gap: 40px; }
+  footer { padding: 28px 20px; }
+  .problem-grid { grid-template-columns: 1fr; gap: 40px; }
+  .steps { grid-template-columns: 1fr; }
+  .video-grid { grid-template-columns: repeat(3, 1fr); }
+  .programa-grid { grid-template-columns: 1fr; gap: 40px; }
+}
+
+@media (max-width: 560px) {
+  .video-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .results-bar { gap: 28px; }
+  .stats { gap: 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="brand">
+    <span class="brand-name">Sua Agência</span>
+    <span class="brand-sub">Marketing Médico</span>
+  </div>
+  <a class="btn-nav" href="https://wa.me/5555459992557?text=Oii%20Dra.%20Quero%20saber%20mais%20sobre%20o%20programa%20de%20aceleramento%20m%C3%A9dico%2C%20pode%20me%20contar%20mais%3F" target="_blank">Quero crescer</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="badge">
+      <div class="dot"></div>
+      <span class="badge-text">Especialistas em Marketing Médico</span>
+    </div>
+    <h1>Médicos bons<br>merecem ser<br><em>encontrados</em></h1>
+    <p class="hero-sub">
+      Transformamos sua expertise em <strong>autoridade digital</strong> para que os pacientes certos te encontrem antes de qualquer outro
+    </p>
+    <div class="stats-bar">
+      <div class="stat-item">
+        <span class="stat-big">+340%</span>
+        <span class="stat-lbl">Alcance médio em 6 meses</span>
+      </div>
+      <div class="stat-div"></div>
+      <div class="stat-item">
+        <span class="stat-big">+40</span>
+        <span class="stat-lbl">Médicos com resultados</span>
+      </div>
+    </div>
+    <div class="hero-btns">
+      <a class="btn-cta" href="https://wa.me/5555459992557?text=Oii%20Dra.%20Quero%20saber%20mais%20sobre%20o%20programa%20de%20aceleramento%20m%C3%A9dico%2C%20pode%20me%20contar%20mais%3F" target="_blank">Quero mais pacientes</a>
+      <a class="btn-link" href="#reels">Ver resultados ↓</a>
+    </div>
+  </div>
+</div>
+
+<!-- METHOD -->
+<section id="method">
+  <div class="method-header">
+    <p class="sec-label">O Método</p>
+    <h2><em>Profundidade,</em><br>Direção, Prova</h2>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-n">01</div>
+      <div class="step-icon">🧠</div>
+      <h3>Diagnóstico de Autoridade</h3>
+      <p>Mapeamos como você é percebido hoje e qual é o gap entre sua expertise real e sua presença digital</p>
+    </div>
+    <div class="step">
+      <div class="step-n">02</div>
+      <div class="step-icon">⚙️</div>
+      <h3>Engenharia de Conteúdo</h3>
+      <p>Criamos sua estratégia com base no modelo Profundidade, Direção e Prova — conteúdo que educa, posiciona e converte</p>
+    </div>
+    <div class="step">
+      <div class="step-n">03</div>
+      <div class="step-icon">📈</div>
+      <h3>Crescimento Sistemático</h3>
+      <p>Execução consistente e otimização contínua — para que seu crescimento não dependa de sorte</p>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section id="reels">
+  <p class="sec-label">Conteúdo Que Converte</p>
+  <h2>Reels que <em>constroem</em><br>autoridade real</h2>
+  <div class="video-grid">
+
+    <div class="vcard" onclick="openModal('r4pfWLrQzKc')">
+      <img src="https://img.youtube.com/vi/r4pfWLrQzKc/hqdefault.jpg" alt="Vídeo 1" loading="lazy"/>
+      <div class="vcard-overlay">
+        <div class="vcard-play"><svg width="12" height="14" viewBox="0 0 12 14"><path d="M0 0L12 7L0 14Z"/></svg></div>
+        <p class="vcard-tag">Autoridade</p>
+        <p class="vcard-title">Marketing Médico</p>
+      </div>
+    </div>
+
+    <div class="vcard" onclick="openModal('UoXLQufQtyU')">
+      <img src="https://img.youtube.com/vi/UoXLQufQtyU/hqdefault.jpg" alt="Vídeo 2" loading="lazy"/>
+      <div class="vcard-overlay">
+        <div class="vcard-play"><svg width="12" height="14" viewBox="0 0 12 14"><path d="M0 0L12 7L0 14Z"/></svg></div>
+        <p class="vcard-tag">Estratégia</p>
+        <p class="vcard-title">Marketing Médico</p>
+      </div>
+    </div>
+
+    <div class="vcard" onclick="openModal('Aa_qm5FT1x8')">
+      <img src="https://img.youtube.com/vi/Aa_qm5FT1x8/hqdefault.jpg" alt="Vídeo 3" loading="lazy"/>
+      <div class="vcard-overlay">
+        <div class="vcard-play"><svg width="12" height="14" viewBox="0 0 12 14"><path d="M0 0L12 7L0 14Z"/></svg></div>
+        <p class="vcard-tag">Conteúdo</p>
+        <p class="vcard-title">Marketing Médico</p>
+      </div>
+    </div>
+
+    <div class="vcard" onclick="openModal('gNHtAjVhNHM')">
+      <img src="https://img.youtube.com/vi/gNHtAjVhNHM/hqdefault.jpg" alt="Vídeo 4" loading="lazy"/>
+      <div class="vcard-overlay">
+        <div class="vcard-play"><svg width="12" height="14" viewBox="0 0 12 14"><path d="M0 0L12 7L0 14Z"/></svg></div>
+        <p class="vcard-tag">Posicionamento</p>
+        <p class="vcard-title">Marketing Médico</p>
+      </div>
+    </div>
+
+    <div class="vcard" onclick="openModal('7yMs0RNe-Y8')">
+      <img src="https://img.youtube.com/vi/7yMs0RNe-Y8/hqdefault.jpg" alt="Vídeo 5" loading="lazy"/>
+      <div class="vcard-overlay">
+        <div class="vcard-play"><svg width="12" height="14" viewBox="0 0 12 14"><path d="M0 0L12 7L0 14Z"/></svg></div>
+        <p class="vcard-tag">Reels</p>
+        <p class="vcard-title">Marketing Médico</p>
+      </div>
+    </div>
+
+    <div class="vcard" onclick="openModal('pJzUZZKFYy0')">
+      <img src="https://img.youtube.com/vi/pJzUZZKFYy0/hqdefault.jpg" alt="Vídeo 6" loading="lazy"/>
+      <div class="vcard-overlay">
+        <div class="vcard-play"><svg width="12" height="14" viewBox="0 0 12 14"><path d="M0 0L12 7L0 14Z"/></svg></div>
+        <p class="vcard-tag">Autoridade</p>
+        <p class="vcard-title">Marketing Médico</p>
+      </div>
+    </div>
+
+    <div class="vcard" onclick="openModal('M17Gv1RwIww')">
+      <img src="https://img.youtube.com/vi/M17Gv1RwIww/hqdefault.jpg" alt="Vídeo 7" loading="lazy"/>
+      <div class="vcard-overlay">
+        <div class="vcard-play"><svg width="12" height="14" viewBox="0 0 12 14"><path d="M0 0L12 7L0 14Z"/></svg></div>
+        <p class="vcard-tag">Estratégia</p>
+        <p class="vcard-title">Marketing Médico</p>
+      </div>
+    </div>
+
+    <div class="vcard" onclick="openModal('3yLdy2wrzyI')">
+      <img src="https://img.youtube.com/vi/3yLdy2wrzyI/hqdefault.jpg" alt="Vídeo 8" loading="lazy"/>
+      <div class="vcard-overlay">
+        <div class="vcard-play"><svg width="12" height="14" viewBox="0 0 12 14"><path d="M0 0L12 7L0 14Z"/></svg></div>
+        <p class="vcard-tag">Conteúdo</p>
+        <p class="vcard-title">Marketing Médico</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-sec" id="contact">
+  <div class="contact-glow"></div>
+  <div class="contact-inner">
+    <p class="sec-label">Vamos Trabalhar Juntos</p>
+    <h2>Prontos para te tornar<br><em>a primeira escolha?</em></h2>
+    <p class="contact-sub">Fale com nosso time e descubra como transformar sua expertise em autoridade digital que atrai os pacientes certos</p>
+    <a class="btn-cta" href="https://wa.me/5555459992557?text=Oii%20Dra.%20Quero%20saber%20mais%20sobre%20o%20programa%20de%20aceleramento%20m%C3%A9dico%2C%20pode%20me%20contar%20mais%3F" target="_blank">Falar no WhatsApp</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Sua Agência <span>Médica</span></div>
+  <div class="footer-copy">© 2025 · Marketing Médico</div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕ Fechar</button>
+    <iframe id="mframe" src="" frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen></iframe>
+  </div>
+</div>
+
+<script>
+function openModal(id) {
+  document.getElementById('mframe').src = 'https://www.youtube.com/embed/' + id + '?autoplay=1';
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  document.getElementById('mframe').src = '';
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeModal(); });
+</script>
+
+</body>
+</html>
